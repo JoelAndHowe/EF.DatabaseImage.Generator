@@ -10,34 +10,22 @@ namespace DbImageBuilder.Core;
 
 public static class ServiceCollectionExtensions
 {
-    /// <summary>
-    /// Registers the DbImage generator pipeline for a given EF DbContext.
-    /// </summary>
     public static IServiceCollection AddDbImageGenerator<TContext>(
         this IServiceCollection services,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        Action<DbImageDiscoveryOptions>? configureDiscovery = null)
         where TContext : DbContext
     {
-        // --------------------------------------------------
-        // Bind DbImageOptions from appsettings.json
-        // --------------------------------------------------
-        services.Configure<DbImageOptions>(
-            configuration.GetSection("DbImage"));
+        services.Configure<DbImageOptions>(configuration.GetSection("DbImage"));
 
-        // --------------------------------------------------
-        // Preflight checks
-        // --------------------------------------------------
         services.AddSingleton<IPreflightCheck, DockerRunningPreflightCheck>();
-
-        // --------------------------------------------------
-        // EF schema creation
-        // --------------------------------------------------
         services.AddSingleton<ISchemaCreator<TContext>, EfSchemaCreator<TContext>>();
-
-        // --------------------------------------------------
-        // Generator
-        // --------------------------------------------------
         services.AddSingleton<IDbImageGenerator<TContext>, DbImageGenerator<TContext>>();
+
+        var discovery = new DbImageDiscoveryOptions();
+        configureDiscovery?.Invoke(discovery);
+
+        ProviderDiscovery.DiscoverAndRegisterProviders(services, discovery);
 
         return services;
     }

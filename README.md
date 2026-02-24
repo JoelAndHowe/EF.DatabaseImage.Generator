@@ -1,4 +1,4 @@
-﻿# NhsWales.DatabaseImage.Generator
+﻿# DatabaseImage.Generator
 
 A provider-agnostic toolkit for generating **containerised database images** from an Entity Framework Core model — including optional seed data and export tooling.
 
@@ -32,22 +32,22 @@ This library allows you to:
 
 ```
 src/
- ├─ NhsWales.DbImageBuilder.Abstractions
+ ├─ DbImageBuilder.Abstractions
  │   └─ Contracts, options, enums
  │
- ├─ NhsWales.DbImageBuilder.Core
+ ├─ DbImageBuilder.Core
  │   └─ Pipeline orchestration, Docker tooling, resolvers
  │
- ├─ NhsWales.DbImageBuilder.EfCore
+ ├─ DbImageBuilder.EfCore
  │   └─ EF schema creation helpers
  │
- ├─ NhsWales.DbImageBuilder.Providers.Postgres
+ ├─ DbImageBuilder.Providers.Postgres
  │   └─ Postgres container + export + image tooling
  │
- ├─ NhsWales.DbImageBuilder.Providers.Oracle
+ ├─ DbImageBuilder.Providers.Oracle
  │   └─ Oracle container + export + image tooling
  │
- └─ NhsWales.DbImageBuilder.Tooling.Cli
+ └─ DbImageBuilder.Tooling.Cli
      └─ Composition root / execution host
 ```
 
@@ -91,10 +91,7 @@ Example `appsettings.json`:
 ## 🧩 Dependency Injection Setup
 
 ```csharp
-services.AddDbImageGenerator<MyDbContext>(configuration);
-
-services.AddDbImagePostgresProvider();
-services.AddDbImageOracleProvider();
+services.AddDbImageGenerator(configuration);
 
 // Optional seeders
 services.AddMyApiSeeders();
@@ -155,7 +152,7 @@ Multiple seeders are executed in sequence.
 Seeders can live in separate NuGet packages:
 
 ```
-NhsWales.MyApi.Database.Seeding
+MyApi.Database.Seeding
 ```
 
 Expose an extension:

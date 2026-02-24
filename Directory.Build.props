@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <Authors>JoelAndHowe</Authors>
+    <Company>JoelAndHowe</Company>
+    <RepositoryUrl>https://github.com/JoelAndHowe/EF.DatabaseImage.Generator</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>
