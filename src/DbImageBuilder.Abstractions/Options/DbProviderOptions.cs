@@ -104,4 +104,14 @@ public sealed record DbImageOptions
     public TimeSpan ReadinessPollInterval { get; init; } = TimeSpan.FromSeconds(2);
 
     public string FinalImageName { get; init; } = "nhswales/db:seeded";
+
+    // Oracle specific
+
+    public string? AdminPassword { get; set; }
+
+    public string? AppUsername { get; set; }
+    public string? AppPassword { get; set; }
+
+    public string? ServiceName { get; set; }
+    public string[] AdditionalSchemas { get; set; } = [];
 }

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbImageBuilder.Abstractions</PackageId>
+    <Description>Abstractions for database image generation.</Description>
   </PropertyGroup>
 
   <ItemGroup>

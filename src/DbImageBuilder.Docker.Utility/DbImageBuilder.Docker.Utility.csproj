@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbImageBuilder.Docker.Utility</PackageId>
+    <Description>Utility for calling docker command line.</Description>
   </PropertyGroup>
 
 </Project>

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbImageBuilder.Core</PackageId>
+    <Description>Core pipeline for database image generation.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,8 +15,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DbImageBuilder.Abstractions\DbImageBuilder.Abstractions.csproj" />
+
     <ProjectReference Include="..\DbImageBuilder.Docker.Utility\DbImageBuilder.Docker.Utility.csproj" />
-    <ProjectReference Include="..\DbImageBuilder.EfCore\DbImageBuilder.EfCore.csproj" />
+
+    <ProjectReference Include="..\DbImageBuilder.EfCore\DbImageBuilder.EfCore.csproj"/>
   </ItemGroup>
 
 </Project>

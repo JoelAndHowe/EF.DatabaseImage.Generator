@@ -19,6 +19,11 @@ public sealed class OracleDatabaseContainerRunner : IDatabaseContainerRunner
     public OracleDatabaseContainerRunner(IOptions<DbImageOptions> options)
         => _options = options;
 
+    private async Task RemoveIfExistsAsync(string containerName, CancellationToken ct)
+    {
+        var (_, _, _) = await DockerCli.RunAsync($"rm -f {containerName}", ct);
+    }
+
     public async Task RunAsync(string containerName, CancellationToken ct = default)
     {
         if (string.IsNullOrWhiteSpace(containerName))
@@ -26,16 +31,24 @@ public sealed class OracleDatabaseContainerRunner : IDatabaseContainerRunner
 
         var opt = _options.Value;
 
+        if (opt.RecreateDatabase)
+            await RemoveIfExistsAsync(containerName, ct);
+
         var image = string.IsNullOrWhiteSpace(opt.ImageTagOverride)
             ? "gvenzl/oracle-free:latest"
             : opt.ImageTagOverride;
 
-        // NOTE: internal container port is 1521; opt.Port is host port
-        // gvenzl/oracle-free uses ORACLE_PASSWORD for SYSTEM password
+        var adminPassword = opt.AdminPassword ?? opt.Password;
+        var appUser = opt.AppUsername ?? opt.Username;
+        var appPassword = opt.AppPassword ?? opt.Password;
+
         var args =
-            $"run -d --name {containerName} " +
-            $"-e ORACLE_PASSWORD={opt.Password} " +
+            $"run -d " +
+            $"--name {containerName} " +
             $"-p {opt.Port}:1521 " +
+            $"-e ORACLE_PASSWORD=\"{adminPassword}\" " +
+            $"-e APP_USER=\"{appUser}\" " +
+            $"-e APP_USER_PASSWORD=\"{appPassword}\" " +
             $"{image}";
 
         var (code, _, err) = await DockerCli.RunAsync(args, ct);

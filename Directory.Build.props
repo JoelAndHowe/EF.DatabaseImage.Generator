@@ -3,6 +3,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <VersionPrefix>0.6.0</VersionPrefix>
 
     <Authors>JoelAndHowe</Authors>
     <Company>JoelAndHowe</Company>

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbImageBuilder.Providers.Postgres</PackageId>
+    <Description>Postgres Provider database image generation.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -9,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DbImageBuilder.Abstractions\DbImageBuilder.Abstractions.csproj" />
-    <ProjectReference Include="..\DbImageBuilder.Docker.Utility\DbImageBuilder.Docker.Utility.csproj" />
+    <ProjectReference Include="..\DbImageBuilder.Docker.Utility\DbImageBuilder.Docker.Utility.csproj" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>

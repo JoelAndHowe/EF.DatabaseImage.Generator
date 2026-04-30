@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>DbImageBuilder.Providers.Oracle</PackageId>
+    <Description>Oracle Provider database image generation.</Description>
   </PropertyGroup>
 
   <ItemGroup>
@@ -9,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\DbImageBuilder.Abstractions\DbImageBuilder.Abstractions.csproj" />
+
     <ProjectReference Include="..\DbImageBuilder.Docker.Utility\DbImageBuilder.Docker.Utility.csproj" />
   </ItemGroup>
 
